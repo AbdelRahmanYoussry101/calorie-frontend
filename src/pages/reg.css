@@ -1,0 +1,78 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  font-family: "Poppins", sans-serif;
+}
+
+.register-form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-title {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #0984e3;
+  margin-bottom: 1.5rem;
+}
+
+.register-form input {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.register-form input:focus {
+  outline: none;
+  border-color: #0984e3;
+  box-shadow: 0 0 5px rgba(9, 132, 227, 0.4);
+}
+
+.register-form button {
+  background-color: #0984e3;
+  color: white;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.register-form button:hover {
+  background-color: #74b9ff;
+}
+
+.error-message {
+  color: #e74c3c;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.register-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.register-footer span {
+  color: #0984e3;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.register-footer span:hover {
+  text-decoration: underline;
+}

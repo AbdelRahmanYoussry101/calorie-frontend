@@ -1,0 +1,264 @@
+/* ===== General Layout ===== */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1d, #2d3436);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  padding: 40px 10px;
+  position: relative;
+}
+
+/* ===== Profile Card ===== */
+.profile-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  padding: 40px 50px;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.serving-select option {
+  background-color: #222;
+  color: #fff;
+}
+
+/* Subtle hover float */
+.profile-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Buttons ===== */
+.logout-btn,
+.analyze-btn,
+.edit-btn,
+.save-btn,
+.cancel-btn,
+.reset-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin: 10px 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+/* Logout Button */
+.logout-btn {
+  background: #ff4d4d;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* Analyze Button */
+.analyze-btn {
+  background: #00bfff;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+/* Edit / Save / Cancel */
+.edit-btn {
+  background: #ffaa00;
+}
+
+.save-btn {
+  background: #28a745;
+}
+
+.cancel-btn {
+  background: #6c757d;
+}
+
+/* ===== Reset Buttons ===== */
+.reset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 60px 0 30px; /* push down from buttons above, add space below */
+  justify-content: center; /* center horizontally */
+}
+
+.reset-btn {
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6347, #ff4500);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease-in-out;
+}
+
+.reset-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ff8266, #ff5c33);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.goal-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #4caf50, #00c6ff);
+  color: white;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  animation: pulseGoal 1.5s infinite alternate;
+}
+
+@keyframes pulseGoal {
+  from { transform: translateX(-50%) scale(1); }
+  to { transform: translateX(-50%) scale(1.05); }
+}
+
+.reset-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Optional “Rested ✅” state */
+.reset-btn.rested {
+  background: #32cd32;
+  pointer-events: none;
+  transition: background 0.3s ease-in-out;
+}
+
+/* ===== Titles ===== */
+.profile-title {
+  font-size: 1.8rem;
+  margin: 40px 0 20px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.daily-title {
+  font-size: 1.4rem;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Stats Section ===== */
+.stats-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* ===== Edit Form ===== */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.edit-form label {
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: #ddd;
+}
+
+.edit-form input {
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+/* ===== Daily List ===== */
+.daily-list {
+  list-style: none;
+  padding: 0 10px;
+  margin: 20px 0 0;
+  max-height: 250px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #555 rgba(255, 255, 255, 0.1);
+}
+
+.daily-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.daily-list::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+.daily-item {
+  margin: 10px 0;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.daily-item:hover {
+  background: rgba(0, 191, 255, 0.15);
+  transform: scale(1.03);
+}
+
+/* ===== No Entries ===== */
+.no-entries {
+  color: #bbb;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .profile-card {
+    padding: 30px 20px;
+  }
+
+  .logout-btn,
+  .analyze-btn {
+    position: static;
+    margin: 10px auto;
+    display: block;
+  }
+
+  .reset-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reset-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
